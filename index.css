@@ -1,0 +1,168 @@
+/* style.css — Cream theme, bold headings, black table borders
+   Save as style.css and link it in your index.html (after the Google font link).
+*/
+
+:root{
+  --cream-bg: #FFF8E7;    /* main page background (cream) */
+  --panel-bg: #fffdf6;    /* panels/cards slightly off-white */
+  --text-dark: #2b2b2b;   /* primary text */
+  --muted: #58605b;       /* secondary text */
+  --accent: #0b4f4f;      /* headings / links accent */
+  --table-border: #000000;/* black table border as requested */
+  --radius: 12px;
+  --shadow: 0 12px 30px rgba(16,24,24,0.06);
+  --glass: rgba(0,0,0,0.03);
+}
+
+/* Page base */
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: "Quicksand", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  background-color: var(--cream-bg);
+  color: var(--text-dark);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.55;
+  font-size: 18px;
+  padding: 28px 12px;
+}
+
+/* Center the main wrapper (your outermost centered table) and make it ~75% width */
+body > table[align="center"] {
+  width: 75vw !important;
+  max-width: 1300px;
+  min-width: 320px;
+  margin: 0 auto 28px;
+  background: linear-gradient(180deg, var(--panel-bg), #fffdf8);
+  border-radius: calc(var(--radius) + 6px);
+  padding: 22px;
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(0,0,0,0.04);
+}
+
+/* Headings — bold & stylish */
+h1#home {
+  color: var(--accent);
+  font-size: 30px;
+  margin: 4px 0 6px;
+  font-weight: 800;
+  text-align: center;
+  letter-spacing: -0.02em;
+}
+h2, h3 {
+  color: var(--accent);
+  font-weight: 800;
+  margin: 6px 0;
+}
+
+/* Top nav line styling */
+body a { color: var(--accent); text-decoration: none; }
+body a:hover { color: #073b3b; text-decoration: underline; }
+
+/* Keep default tables readable */
+table {
+  font-family: "Quicksand", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 18px;
+  color: var(--text-dark);
+  border-collapse: collapse;
+  width: 100% !important;
+  padding: 10px;
+  border-spacing: 8px;
+}
+
+/* Apply crisp black border to tables as requested */
+table[border="1"], table[border="1"] th, table[border="1"] td, table th, table td {
+  border: 2px solid var(--table-border);
+  border-collapse: collapse;
+}
+
+/* Make table cells comfortable */
+table[border="1"] th,
+table thead th {
+  background: linear-gradient(180deg,#f6efe6,#f0e7d8);
+  color: var(--text-dark);
+  font-weight: 800;
+  padding: 10px 12px;
+  text-align: center;
+  letter-spacing: 0.01em;
+}
+
+/* Table body cells */
+table[border="1"] td, table td {
+  padding: 10px 12px;
+  vertical-align: middle;
+  color: var(--text-dark);
+  background: #fffdf8;
+}
+
+/* Zebra rows for gentle contrast */
+table tbody tr:nth-child(odd) td {
+  background: #fffefa;
+}
+table tbody tr:nth-child(even) td {
+  background: #fff7ec;
+}
+
+/* Hover highlight */
+table tbody tr:hover td {
+  background: #fff4e6;
+}
+
+/* Muted rows (your .light-text-row) */
+.light-text-row { color: var(--muted); }
+
+/* Important row style (warm accent) */
+tr.important td {
+  background: linear-gradient(90deg, rgba(255,186,107,0.12), rgba(255,186,107,0.05));
+  color: #3b2a14;
+  font-weight: 700;
+  border-left: 6px solid #ffb86b;
+}
+
+/* Links inside tables */
+table a { color: #0b4f4f; font-weight:700; }
+table a:hover { color: #083737; text-decoration: underline; }
+
+/* Small helpers and meta */
+#txt { text-align:center; font-weight:700; margin-top:6px; color:var(--muted); }
+#lastUpdated { text-align:center; color:var(--muted); margin-top:6px; font-size:0.95rem; }
+
+/* Important Links block preservation */
+.links-grid a.btn-link {
+  display:block;
+  padding:12px;
+  border-radius:10px;
+  background: linear-gradient(180deg,#fff9ef, #fff6e9);
+  border: 1px solid rgba(0,0,0,0.04);
+  color: var(--accent);
+  transition: transform .14s ease, box-shadow .14s ease, background .14s ease;
+}
+.links-grid a.btn-link:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(11,79,79,0.08);
+  background: linear-gradient(180deg,#fffdf2,#fff6ea);
+  color: #063b3b;
+}
+
+/* Page separators */
+hr { border: none; height: 1px; background: linear-gradient(90deg, rgba(0,0,0,0.06), rgba(0,0,0,0.02)); margin: 18px 0; }
+
+/* Responsive tweaks */
+@media (max-width: 900px) {
+  body > table[align="center"] { width: 92vw !important; padding: 14px; }
+  table { font-size: 16px; }
+  table[border="1"] th, table[border="1"] td { padding: 8px; }
+}
+@media (max-width: 640px) {
+  table { display: block; overflow-x: auto; white-space: nowrap; -webkit-overflow-scrolling: touch; }
+  table td, table th { white-space: normal; }
+}
+
+/* Print */
+@media print {
+  body { background: #fff; color: #000; }
+  body > table[align="center"] { box-shadow: none; border: none; background: #fff; }
+  table { color: #000; }
+}
+
